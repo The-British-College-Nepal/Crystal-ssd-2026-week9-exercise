@@ -12,10 +12,7 @@ import java.util.stream.Stream;
  */
 public class StreamAnalytics {
 
-    /**
-     * Question 1.2: Returns students with grade strictly greater
-     * than StreamConfig.GRADE_THRESHOLD.
-     */
+    // Task 1: Question 1.2
     public List<Student> getHighScoringStudents(List<Student> students) {
 
         return students.stream()
@@ -23,10 +20,7 @@ public class StreamAnalytics {
                 .collect(Collectors.toList());
     }
 
-    /**
-     * Question 1.3: Returns student names converted to UPPERCASE
-     * and sorted alphabetically.
-     */
+    // Task 1: Question 1.3
     public List<String> getUpperCaseSortedNames(List<Student> students) {
 
         return students.stream()
@@ -35,10 +29,7 @@ public class StreamAnalytics {
                 .collect(Collectors.toList());
     }
 
-    /**
-     * Question 1.4: Computes the average grade across all students.
-     * Returns 0.0 if the list is empty.
-     */
+    // Task 1: Question 1.4
     public double getAverageGrade(List<Student> students) {
 
         return students.stream()
@@ -47,21 +38,22 @@ public class StreamAnalytics {
                 .orElse(0.0);
     }
 
-    /**
-     * Question 2.1: Computes cubes for integers in a range.
-     * Leave for Task 2.
-     */
+    // Task 2: Question 2.1
     public List<Integer> getCubesInRange(int startInclusive, int endInclusive) {
 
-        return Collections.emptyList();
+        return IntStream.rangeClosed(startInclusive, endInclusive)
+                .map(n -> n * n * n)
+                .boxed()
+                .collect(Collectors.toList());
     }
 
-    /**
-     * Question 2.3: Generates random unique integers.
-     * Leave for Task 2.
-     */
+    // Task 2: Question 2.3
     public List<Integer> generateUniqueRandoms(int count) {
 
-        return Collections.emptyList();
+        return Stream.generate(Math::random)
+                .map(n -> (int) (n * 5 + 1))
+                .limit(count)
+                .distinct()
+                .collect(Collectors.toList());
     }
 }
